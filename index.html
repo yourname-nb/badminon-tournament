@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仁化县第一中学羽毛球比赛报名表</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0c1a2d 0%, #1a0c2e 50%, #0d1f0d 100%);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 动态羽毛球背景 */
+        #shuttlecocks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .shuttlecock {
+            position: absolute;
+            opacity: 0.15;
+            animation: fly var(--duration) ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(100, 255, 150, 0.3));
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(110vh) translateX(0) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            5% {
+                opacity: 0.2;
+            }
+            25% {
+                transform: translateY(60vh) translateX(var(--swing1)) rotate(45deg) scale(0.8);
+            }
+            50% {
+                transform: translateY(30vh) translateX(var(--swing2)) rotate(-30deg) scale(1);
+            }
+            75% {
+                transform: translateY(10vh) translateX(var(--swing3)) rotate(20deg) scale(0.9);
+            }
+            95% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translateY(-20vh) translateX(var(--swing4)) rotate(0deg) scale(0.6);
+                opacity: 0;
+            }
+        }
+
+        /* 主卡片 */
+        .card {
+            background: rgba(15, 25, 40, 0.85);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(100, 220, 150, 0.15);
+            border-radius: 28px;
+            padding: 45px 40px;
+            width: 92%;
+            max-width: 520px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6),
+                        0 0 120px rgba(50, 200, 100, 0.08);
+            transform: translateY(0);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.7),
+                        0 0 150px rgba(50, 200, 100, 0.12);
+        }
+
+        /* 标题区域 */
+        .header {
+            text-align: center;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .header-icon {
+            font-size: 3.5em;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(100, 255, 150, 0.4));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 1.7em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #64ff96 0%, #00d4aa 30%, #00b4d8 70%, #90e0ef 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 4s ease-in-out infinite;
+            background-size: 300% 300%;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(100, 255, 150, 0.6);
+            font-size: 0.9em;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #64ff96, transparent);
+            margin: 0 auto 30px;
+            border-radius: 2px;
+        }
+
+        /* 输入框样式 */
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 2px solid rgba(100, 255, 150, 0.1);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 0.95em;
+            outline: none;
+            transition: all 0.35s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus,
+        .input-group textarea:focus {
+            border-color: #64ff96;
+            background: rgba(100, 255, 150, 0.05);
+            box-shadow: 0 0 25px rgba(100, 255, 150, 0.15),
+                        inset 0 0 20px rgba(100, 255, 150, 0.03);
+        }
+
+        .input-group .icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.1em;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .input-group input:focus ~ .icon,
+        .input-group select:focus ~ .icon {
+            opacity: 1;
+            transform: translateY(-50%) scale(1.1);
+            filter: drop-shadow(0 0 5px rgba(100, 255, 150, 0.5));
+        }
+
+        .input-group label {
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.35);
+            font-size: 0.9em;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label,
+        .input-group select:focus + label,
+        .input-group select:valid + label {
+            top: -10px;
+            left: 15px;
+            font-size: 0.7em;
+            color: #64ff96;
+            background: rgba(15, 25, 40, 0.95);
+            padding: 2px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .input-group textarea {
+            min-height: 90px;
+            resize: vertical;
+            padding-top: 18px;
+        }
+
+        .input-group textarea + label {
+            top: 18px;
+            transform: translateY(0);
+        }
+
+        .input-group textarea:focus + label,
+        .input-group textarea:not(:placeholder-shown) + label {
+            top: -10px;
+            transform: translateY(0);
+        }
+
+        /* 提交按钮 */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #00b4d8 0%, #00d4aa 50%, #64ff96 100%);
+            border: none;
+            border-radius: 14px;
+            color: #0c1a2d;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4),
+                        0 0 60px rgba(100, 255, 150, 0.2);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        /* 成功页面 */
+        .success-page {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.85) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .success-shuttlecock {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #00b4d8, #64ff96);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5em;
+            animation: popIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55),
+                       float 3s ease-in-out infinite 0.6s;
+            box-shadow: 0 0 40px rgba(100, 255, 150, 0.4);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0) rotate(-180deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        .success-page h2 {
+            color: #fff;
+            font-size: 1.8em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #64ff96, #00d4aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .success-page p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .back-btn {
+            padding: 12px 35px;
+            background: rgba(100, 255, 150, 0.1);
+            border: 1px solid rgba(100, 255, 150, 0.3);
+            border-radius: 12px;
+            color: #64ff96;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .back-btn:hover {
+            background: rgba(100, 255, 150, 0.2);
+            box-shadow: 0 0 20px rgba(100, 255, 150, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 光晕装饰 */
+        .glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            background: #00d4aa;
+            top: -150px;
+            left: -100px;
+            animation: pulse 5s ease-in-out infinite;
+        }
+
+        .glow-2 {
+            background: #00b4d8;
+            bottom: -150px;
+            right: -100px;
+            animation: pulse 5s ease-in-out infinite 2.5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.12; }
+            50% { transform: scale(1.3); opacity: 0.2; }
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .card {
+                padding: 30px 22px;
+                margin: 15px;
+                border-radius: 22px;
+            }
+            .header h1 {
+                font-size: 1.4em;
+            }
+            .header-icon {
+                font-size: 2.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 羽毛球粒子背景 -->
+    <div id="shuttlecocks"></div>
+
+    <!-- 光晕装饰 -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- 主卡片 -->
+    <div class="card" id="mainCard">
+        <!-- 表单页 -->
+        <div id="formPage">
+            <div class="header">
+                <div class="header-icon">🏸</div>
+                <h1>仁化县第一中学<br>羽毛球比赛报名表</h1>
+            </div>
+            <p class="subtitle">BADMINTON TOURNAMENT 2026</p>
+            <div class="divider"></div>
+
+            <form id="signupForm">
+                <div class="input-group">
+                    <input type="text" id="name" placeholder=" " required>
+                    <span class="icon">👤</span>
+                    <label for="name">参赛选手姓名</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="class" placeholder=" " required>
+                    <span class="icon">🏫</span>
+                    <label for="class">所在班级（如：高一3班）</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="tel" id="phone" placeholder=" " required>
+                    <span class="icon">📱</span>
+                    <label for="phone">联系电话</label>
+                </div>
+
+                <div class="input-group">
+                    <select id="gender" required>
+                        <option value="" disabled selected></option>
+                        <option value="男">男</option>
+                        <option value="女">女</option>
+                    </select>
+                    <span class="icon">⚧</span>
+                    <label for="gender">性别</label>
+                </div>
+
+                <div class="input-group">
+                    <select id="type" required>
+                        <option value="" disabled selected></option>
+                        <option value="男单">🏸 男子单打</option>
+                        <option value="女单">🏸 女子单打</option>
+                        <option value="男双">🏸 男子双打</option>
+                        <option value="女双">🏸 女子双打</option>
+                        <option value="混双">🏸 混合双打</option>
+                    </select>
+                    <span class="icon">🎯</span>
+                    <label for="type">参赛项目</label>
+                </div>
+
+                <div class="input-group">
+                    <input type="text" id="partner" placeholder=" ">
+                    <span class="icon">🤝</span>
+                    <label for="partner">双打搭档姓名（单打可不填）</label>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="message" placeholder=" "></textarea>
+                    <span class="icon" style="top: 18px; transform: translateY(0);">💬</span>
+                    <label for="message">备注信息（选填）</label>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    🏸 提交报名 🏸
+                </button>
+            </form>
+        </div>
+
+        <!-- 成功页 -->
+        <div class="success-page" id="successPage">
+            <div class="success-shuttlecock">🏸</div>
+            <h2>报名成功！</h2>
+            <p>您的报名信息已提交<br>请留意后续比赛通知，加油！</p>
+            <button class="back-btn" onclick="resetForm()">继续报名</button>
+        </div>
+    </div>
+
+    <script>
+        // SVG 羽毛球图标
+        const shuttlecockSVG = `<svg viewBox="0 0 100 120" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 C30 10, 15 30, 15 55 C15 75, 25 85, 30 88" stroke="currentColor" stroke-width="2.5" fill="none" opacity="0.9"/>
+            <path d="M50 10 C50 10, 40 30, 40 55 C40 75, 42 85, 45 88" stroke="currentColor" stroke-width="2.5" fill="none" opacity="0.9"/>
+            <path d="M50 10 C50 10, 50 30, 50 55 C50 75, 50 85, 50 88" stroke="currentColor" stroke-width="2.5" fill="none" opacity="0.9"/>
+            <path d="M50 10 C50 10, 60 30, 60 55 C60 75, 58 85, 55 88" stroke="currentColor" stroke-width="2.5" fill="none" opacity="0.9"/>
+            <path d="M50 10 C70 10, 85 30, 85 55 C85 75, 75 85, 70 88" stroke="currentColor" stroke-width="2.5" fill="none" opacity="0.9"/>
+            <path d="M25 35 L35 35 M22 45 L38 45 M20 55 L40 55 M22 65 L38 65 M25 75 L35 75" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+            <path d="M45 35 L55 35 M42 45 L58 45 M40 55 L60 55 M42 65 L58 65 M45 75 L55 75" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+            <path d="M65 35 L75 35 M62 45 L78 45 M60 55 L80 55 M62 65 L78 65 M65 75 L75 75" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
+            <ellipse cx="50" cy="88" rx="22" ry="5" stroke="currentColor" stroke-width="2" fill="none" opacity="0.8"/>
+            <ellipse cx="50" cy="92" rx="20" ry="4" stroke="currentColor" stroke-width="1.5" fill="none" opacity="0.6"/>
+            <path d="M30 93 Q30 118, 50 118 Q70 118, 70 93" fill="currentColor" opacity="0.85"/>
+            <ellipse cx="50" cy="93" rx="20" ry="4" fill="currentColor" opacity="0.9"/>
+            <path d="M35 100 Q50 105, 65 100 M33 108 Q50 113, 67 108" stroke="rgba(0,0,0,0.2)" stroke-width="1" fill="none"/>
+        </svg>`;
+
+        // 生成羽毛球粒子
+        function createShuttlecocks() {
+            const container = document.getElementById('shuttlecocks');
+            const colors = ['#64ff96', '#00d4aa', '#00b4d8', '#90e0ef', '#a8e6cf'];
+
+            for (let i = 0; i < 25; i++) {
+                const shuttlecock = document.createElement('div');
+                shuttlecock.className = 'shuttlecock';
+                const size = Math.random() * 30 + 20;
+                shuttlecock.style.width = size + 'px';
+                shuttlecock.style.height = (size * 1.2) + 'px';
+                shuttlecock.style.left = Math.random() * 100 + '%';
+                shuttlecock.style.color = colors[Math.floor(Math.random() * colors.length)];
+                shuttlecock.style.setProperty('--duration', (Math.random() * 8 + 10) + 's');
+                shuttlecock.style.setProperty('--swing1', (Math.random() * 100 - 50) + 'px');
+                shuttlecock.style.setProperty('--swing2', (Math.random() * 150 - 75) + 'px');
+                shuttlecock.style.setProperty('--swing3', (Math.random() * 100 - 50) + 'px');
+                shuttlecock.style.setProperty('--swing4', (Math.random() * 80 - 40) + 'px');
+                shuttlecock.style.animationDelay = (Math.random() * 15) + 's';
+                shuttlecock.innerHTML = shuttlecockSVG;
+                container.appendChild(shuttlecock);
+            }
+        }
+
+        // 表单提交
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById('name').value,
+                class: document.getElementById('class').value,
+                phone: document.getElementById('phone').value,
+                gender: document.getElementById('gender').value,
+                type: document.getElementById('type').value,
+                partner: document.getElementById('partner').value,
+                message: document.getElementById('message').value,
+                time: new Date().toLocaleString('zh-CN')
+            };
+
+            console.log('报名数据：', data);
+
+            document.getElementById('formPage').style.display = 'none';
+            document.getElementById('successPage').style.display = 'block';
+
+            createConfetti();
+        });
+
+        // 重置表单
+        function resetForm() {
+            document.getElementById('signupForm').reset();
+            document.getElementById('formPage').style.display = 'block';
+            document.getElementById('successPage').style.display = 'none';
+        }
+
+        // 庆祝彩带效果
+        function createConfetti() {
+            const colors = ['#64ff96', '#00d4aa', '#00b4d8', '#90e0ef', '#fff'];
+
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.style.position = 'fixed';
+                    confetti.style.width = (Math.random() * 8 + 4) + 'px';
+                    confetti.style.height = (Math.random() * 8 + 4) + 'px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-10px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                    confetti.style.zIndex = '100';
+                    confetti.style.boxShadow = `0 0 10px ${confetti.style.background}`;
+                    confetti.style.transition = `all ${Math.random() * 2 + 1.5}s cubic-bezier(0.25, 0.46, 0.45, 0.94)`;
+
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => {
+                        confetti.style.top = '105vh';
+                        confetti.style.transform = `rotate(${Math.random() * 720}deg) translateX(${Math.random() * 300 - 150}px)`;
+                        confetti.style.opacity = '0';
+                    }, 10);
+
+                    setTimeout(() => confetti.remove(), 3500);
+                }, i * 25);
+            }
+        }
+
+        // 初始化
+        createShuttlecocks();
+
+        // 输入框动画增强
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.01)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
